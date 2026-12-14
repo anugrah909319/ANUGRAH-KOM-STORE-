@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#155eef">
+<title>ANUGRAH KOM | Sistem Toko</title>
+<style>
+:root{--biru:#155eef;--biru2:#0b3fae;--muda:#eef4ff;--teks:#172b4d;--abu:#667085;--garis:#e5eaf2;--putih:#fff;--merah:#d92d20;--hijau:#039855;--bayang:0 8px 24px rgba(16,24,40,.07)}
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:var(--teks);font-family:Arial,Helvetica,sans-serif;font-size:14px}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;font-weight:700}.utama{background:var(--biru);color:#fff}.utama:hover{background:var(--biru2)}.sekunder{background:var(--muda);color:var(--biru)}.bahaya{background:#fee4e2;color:var(--merah)}.netral{background:#eef1f6;color:#344054}.bungkus{display:flex;min-height:100vh}.samping{width:245px;background:#fff;border-right:1px solid var(--garis);padding:22px 15px;position:fixed;inset:0 auto 0 0;z-index:5}.logo{font-size:20px;font-weight:900;color:var(--biru);padding:7px 12px 25px;letter-spacing:.5px}.logo small{display:block;color:#98a2b3;font-size:10px;letter-spacing:2px;margin-top:5px}.navjudul{font-size:10px;color:#98a2b3;font-weight:800;padding:10px 12px 7px;letter-spacing:1px}.nav{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:transparent;color:#475467;margin:3px 0;padding:12px;border-radius:9px}.nav.aktif{background:var(--muda);color:var(--biru)}.nav span{width:20px;text-align:center;font-size:17px}.konten{margin-left:245px;width:calc(100% - 245px);padding:25px 30px 45px}.atas{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;gap:12px}.atas h1{font-size:23px;margin:0}.atas p{color:var(--abu);margin:6px 0 0}.waktu{color:var(--abu);font-size:12px}.halaman{display:none}.halaman.aktif{display:block}.kartu-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}.kartu{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:18px;box-shadow:var(--bayang)}.kartu .label{color:var(--abu);font-size:12px;font-weight:700}.kartu .angka{font-size:26px;font-weight:900;margin-top:10px}.kartu .ikon{float:right;background:var(--muda);color:var(--biru);padding:10px;border-radius:10px;font-size:18px}.panel{background:#fff;border:1px solid var(--garis);border-radius:14px;padding:19px;box-shadow:var(--bayang);margin-bottom:18px}.panel h2{font-size:16px;margin:0 0 15px}.baris{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.baris h2{margin:0}.alat{display:flex;gap:8px;flex-wrap:wrap}.input{width:100%;border:1px solid #d0d5dd;border-radius:8px;padding:10px 11px;background:#fff;color:var(--teks);outline:none}.input:focus{border-color:var(--biru);box-shadow:0 0 0 3px #155eef18}label{display:block;font-size:12px;font-weight:700;color:#475467;margin:0 0 6px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field.full{grid-column:1/-1}.field{min-width:0}.aksi{display:flex;gap:6px;flex-wrap:wrap}.tabel-bungkus{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th,td{padding:12px 10px;border-bottom:1px solid var(--garis);text-align:left}th{font-size:11px;color:#667085;background:#f8fafc;text-transform:uppercase;letter-spacing:.4px}td{font-size:13px}.kosong{text-align:center;color:#98a2b3;padding:25px}.stok-habis{color:var(--merah);font-weight:800}.stok-ada{color:var(--hijau);font-weight:700}.tag{display:inline-block;padding:5px 8px;border-radius:20px;font-size:11px;font-weight:800;background:#eef4ff;color:#175cd3}.tag-merah{background:#fee4e2;color:#b42318}.tag-hijau{background:#dcfae6;color:#027a48}.tag-kuning{background:#fef0c7;color:#b54708}.ringkasan{display:flex;gap:20px;flex-wrap:wrap;color:var(--abu);font-size:13px}.ringkasan b{color:var(--teks)}.keranjang{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.total-besar{font-size:26px;font-weight:900;color:var(--biru);margin:10px 0}.tombol-lebar{width:100%;margin-top:10px}.catatan{font-size:12px;color:var(--abu);line-height:1.6}.menu-hp{display:none}.modal-latar{display:none;position:fixed;inset:0;background:#10182888;z-index:20;align-items:center;justify-content:center;padding:15px}.modal-latar.buka{display:flex}.modal{background:#fff;border-radius:15px;width:min(600px,100%);max-height:92vh;overflow:auto;padding:21px}.modal h2{margin:0 0 18px;font-size:18px}.modal-bawah{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.notifikasi{position:fixed;right:18px;bottom:18px;background:#101828;color:#fff;padding:12px 16px;border-radius:10px;z-index:40;display:none;box-shadow:var(--bayang)}.notifikasi.tampil{display:block}.footer{color:#98a2b3;font-size:11px;text-align:center;margin-top:25px}
+@media(max-width:900px){.kartu-grid{grid-template-columns:repeat(2,1fr)}.konten{padding:20px;margin-left:220px;width:calc(100% - 220px)}.samping{width:220px}}
+@media(max-width:650px){.samping{width:250px;transform:translateX(-100%);transition:.2s;box-shadow:var(--bayang)}.samping.buka{transform:translateX(0)}.konten{margin:0;width:100%;padding:16px 13px 35px}.menu-hp{display:inline-block;background:var(--muda);color:var(--biru);font-size:18px;padding:9px 12px}.atas{align-items:flex-start}.atas h1{font-size:19px}.waktu{display:none}.kartu-grid{gap:9px}.kartu{padding:13px}.kartu .angka{font-size:21px}.panel{padding:14px}.keranjang{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.baris{align-items:flex-start}.baris .alat{width:100%}.baris .alat .input{flex:1;min-width:130px}}
+@media print{body *{visibility:hidden!important}#area-struk,#area-struk *{visibility:visible!important}#area-struk{position:absolute;left:0;top:0;width:100%;padding:10px;color:#000}.no-cetak{display:none!important}}
+</style>
+</head>
+<body>
+<div class="bungkus">
+<aside class="samping" id="samping">
+ <div class="logo">ANUGRAH KOM<small>SISTEM TOKO & SERVIS</small></div>
+ <div class="navjudul">MENU UTAMA</div>
+ <button class="nav aktif" data-halaman="dashboard"><span>▦</span>Dashboard</button>
+ <button class="nav" data-halaman="barang"><span>▤</span>Data Barang / Stok</button>
+ <button class="nav" data-halaman="penjualan"><span>🛒</span>Penjualan / Kasir</button>
+ <button class="nav" data-halaman="servis"><span>🔧</span>Servis Masuk</button>
+ <button class="nav" data-halaman="laporan"><span>▥</span>Laporan</button>
+ <button class="nav" data-halaman="customer"><span>♙</span>Data Customer</button>
+ <div class="navjudul" style="margin-top:22px">DATA</div>
+ <button class="nav" id="cadangkan"><span>⬇</span>Cadangkan Data</button>
+ <button class="nav" id="pulihkan"><span>⬆</span>Pulihkan Data</button>
+ <input type="file" id="filePulih" accept=".json,application/json" hidden>
+</aside>
+<main class="konten">
+ <header class="atas"><div style="display:flex;gap:10px;align-items:center"><button class="menu-hp" id="tombolMenu">☰</button><div><h1 id="judulHalaman">Dashboard</h1><p>Selamat datang di sistem ANUGRAH KOM</p></div></div><div class="waktu" id="tanggalHariIni"></div></header>
+
+ <section class="halaman aktif" id="hal-dashboard">
+  <div class="kartu-grid">
+   <div class="kartu"><span class="ikon">💰</span><div class="label">Omzet Hari Ini</div><div class="angka" id="dashOmzet">Rp0</div></div>
+   <div class="kartu"><span class="ikon">💻</span><div class="label">Total Stok Laptop</div><div class="angka" id="dashStok">0</div></div>
+   <div class="kartu"><span class="ikon">🛠️</span><div class="label">Laptop Sedang Diservis</div><div class="angka" id="dashProses">0</div></div>
+   <div class="kartu"><span class="ikon">✓</span><div class="label">Servis Selesai</div><div class="angka" id="dashSelesai">0</div></div>
+  </div>
+  <div class="panel"><div class="baris"><h2>Penjualan Terbaru</h2><button class="sekunder" onclick="pindah('laporan')">Lihat Laporan</button></div><div class="tabel-bungkus"><table><thead><tr><th>Tanggal</th><th>Nomor Transaksi</th><th>Jumlah Barang</th><th>Total</th></tr></thead><tbody id="dashTransaksi"></tbody></table></div></div>
+  <div class="panel"><h2>Ringkasan Toko</h2><div class="ringkasan"><span>Jumlah jenis barang: <b id="dashJenis">0</b></span><span>Jumlah pekerjaan servis: <b id="dashJumlahServis">0</b></span><span>Customer tersimpan: <b id="dashCustomer">0</b></span></div></div>
+ </section>
+
+ <section class="halaman" id="hal-barang">
+  <div class="panel">
+   <div class="baris"><h2>Daftar Barang dan Stok</h2><div class="alat"><input class="input" id="cariBarang" placeholder="Cari nama, merk, tipe, atau SN..." style="width:240px"><button class="utama" onclick="formBarang()">＋ Tambah Barang</button></div></div>
+   <div class="tabel-bungkus"><table><thead><tr><th>Nama Barang</th><th>Merk</th><th>Tipe</th><th>Harga Beli</th><th>Harga Jual</th><th>Stok</th><th>Nomor Seri</th><th>Aksi</th></tr></thead><tbody id="tabelBarang"></tbody></table></div>
+  </div>
+ </section>
+
+ <section class="halaman" id="hal-penjualan">
+  <div class="keranjang">
+   <div class="panel"><h2>Pilih Barang</h2><div class="field" style="margin-bottom:12px"><label>Cari Barang</label><input class="input" id="cariKasir" placeholder="Ketik nama barang atau merk..."></div><div class="tabel-bungkus"><table><thead><tr><th>Barang</th><th>Harga</th><th>Stok</th><th></th></tr></thead><tbody id="pilihanKasir"></tbody></table></div></div>
+   <div class="panel"><h2>Keranjang Penjualan</h2><div class="tabel-bungkus"><table><thead><tr><th>Barang</th><th>Jumlah</th><th>Subtotal</th><th></th></tr></thead><tbody id="isiKeranjang"></tbody></table></div>
+    <div class="total-besar" id="totalKasir">Rp0</div>
+    <div class="field"><label>Nama Customer (boleh kosong)</label><input class="input" id="namaPembeli" placeholder="Nama pembeli"></div>
+    <div class="field" style="margin-top:10px"><label>Nomor HP (boleh kosong)</label><input class="input" id="hpPembeli" placeholder="Nomor HP"></div>
+    <div class="field" style="margin-top:10px"><label>Uang Dibayar</label><input class="input" id="uangBayar" type="number" min="0" placeholder="Masukkan jumlah pembayaran"></div>
+    <div style="margin-top:10px">Kembalian: <b id="kembalian">Rp0</b></div>
+    <button class="utama tombol-lebar" onclick="simpanPenjualan()">Simpan Penjualan & Cetak Struk</button>
+    <p class="catatan">Stok akan berkurang otomatis setelah transaksi berhasil disimpan. Pastikan pembayaran sudah sesuai.</p>
+   </div>
+  </div>
+  <div id="area-struk" style="display:none"></div>
+ </section>
+
+ <section class="halaman" id="hal-servis">
+  <div class="panel"><div class="baris"><h2>Daftar Servis Laptop</h2><div class="alat"><input class="input" id="cariServis" placeholder="Cari nama / nomor HP..." style="width:220px"><button class="utama" onclick="formServis()">＋ Servis Masuk</button></div></div>
+   <div class="tabel-bungkus"><table><thead><tr><th>Tanggal</th><th>Customer</th><th>No. HP</th><th>Merk Laptop</th><th>Kerusakan</th><th>Biaya</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="tabelServis"></tbody></table></div>
+  </div>
+ </section>
+
+ <section class="halaman" id="hal-laporan">
+  <div class="panel"><div class="baris"><h2>Laporan Penjualan</h2><div class="alat"><select class="input" id="jenisLaporan" style="width:auto"><option value="harian">Harian</option><option value="bulanan">Bulanan</option></select><input class="input" type="date" id="tanggalLaporan" style="width:auto"><input class="input" type="month" id="bulanLaporan" style="width:auto;display:none"><button class="utama" onclick="buatLaporan()">Tampilkan</button></div></div>
+   <div class="kartu-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="kartu"><div class="label">Jumlah Transaksi</div><div class="angka" id="lapJumlah">0</div></div><div class="kartu"><div class="label">Total Omzet</div><div class="angka" id="lapOmzet">Rp0</div></div></div>
+   <div class="tabel-bungkus"><table><thead><tr><th>Tanggal</th><th>Nomor Transaksi</th><th>Customer</th><th>Barang</th><th>Total</th></tr></thead><tbody id="tabelLaporan"></tbody></table></div>
+  </div>
+ </section>
+
+ <section class="halaman" id="hal-customer">
+  <div class="panel"><div class="baris"><h2>Data Customer Servis</h2><input class="input" id="cariCustomer" placeholder="Cari nama atau nomor HP..." style="width:240px"></div>
+   <div class="tabel-bungkus"><table><thead><tr><th>Nama Customer</th><th>Nomor HP</th><th>Terakhir Servis</th><th>Aksi</th></tr></thead><tbody id="tabelCustomer"></tbody></table></div>
+  </div>
+ </section>
+ <div class="footer">ANUGRAH KOM · Data tersimpan otomatis pada browser/perangkat ini.</div>
+</main>
+</div>
+<div class="modal-latar" id="modalLatar"><div class="modal"><h2 id="judulModal">Tambah Data</h2><div id="isiModal"></div><div class="modal-bawah"><button class="netral" onclick="tutupModal()">Batal</button><button class="utama" id="simpanModal">Simpan</button></div></div></div>
+<div class="notifikasi" id="notifikasi"></div>
+<script>
+const KUNCI='anugrahKomData_v1';
+let data={barang:[],penjualan:[],servis:[],customer:[]},keranjang=[];
+const rupiah=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+const hari=()=>new Date().toISOString().slice(0,10);
+const tanggalLokal=()=>{let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
+function muat(){try{let s=localStorage.getItem(KUNCI);if(s)data={...data,...JSON.parse(s)}}catch(e){pesan('Data tersimpan tidak dapat dibaca.')} }
+function simpan(){localStorage.setItem(KUNCI,JSON.stringify(data));perbarui()}
+function pesan(t){let n=document.getElementById('notifikasi');n.textContent=t;n.classList.add('tampil');setTimeout(()=>n.classList.remove('tampil'),2600)}
+function aman(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function pindah(n){document.querySelectorAll('.halaman').forEach(x=>x.classList.remove('aktif'));document.getElementById('hal-'+n).classList.add('aktif');document.querySelectorAll('.nav[data-halaman]').forEach(x=>x.classList.toggle('aktif',x.dataset.halaman===n));document.getElementById('judulHalaman').textContent=({dashboard:'Dashboard',barang:'Data Barang / Stok',penjualan:'Penjualan / Kasir',servis:'Servis Masuk',laporan:'Laporan Penjualan',customer:'Data Customer'})[n];document.getElementById('samping').classList.remove('buka');perbarui();if(n==='laporan')buatLaporan()}
+document.querySelectorAll('.nav[data-halaman]').forEach(b=>b.addEventListener('click',()=>pindah(b.dataset.halaman)));
+document.getElementById('tombolMenu').onclick=()=>document.getElementById('samping').classList.toggle('buka');
+function modal(judul,isi,aksi){document.getElementById('judulModal').textContent=judul;document.getElementById('isiModal').innerHTML=isi;document.getElementById('simpanModal').onclick=aksi;document.getElementById('modalLatar').classList.add('buka')}
+function tutupModal(){document.getElementById('modalLatar').classList.remove('buka')}
+function nilai(id){return document.getElementById(id)?.value?.trim()||''}
+function formBarang(id=null){let b=id?data.barang.find(x=>x.id===id):{};modal(id?'Ubah Barang':'Tambah Barang',`<div class="form-grid">
+<div class="field full"><label>Nama Barang *</label><input class="input" id="bNama" value="${aman(b.nama||'')}" placeholder="Contoh: ThinkPad T14"></div>
+<div class="field"><label>Merk</label><input class="input" id="bMerk" value="${aman(b.merk||'')}"></div><div class="field"><label>Tipe / Model</label><input class="input" id="bTipe" value="${aman(b.tipe||'')}"></div>
+<div class="field"><label>Harga Beli</label><input class="input" type="number" min="0" id="bBeli" value="${b.beli??0}"></div><div class="field"><label>Harga Jual</label><input class="input" type="number" min="0" id="bJual" value="${b.jual??0}"></div>
+<div class="field"><label>Stok</label><input class="input" type="number" min="0" id="bStok" value="${b.stok??0}"></div><div class="field"><label>Nomor Seri</label><input class="input" id="bSn" value="${aman(b.sn||'')}"></div></div>`,()=>{let nama=nilai('bNama');if(!nama){pesan('Nama barang wajib diisi.');return}let obj={id:b.id||Date.now().toString(),nama,merk:nilai('bMerk'),tipe:nilai('bTipe'),beli:+nilai('bBeli')||0,jual:+nilai('bJual')||0,stok:Math.max(0,+nilai('bStok')||0),sn:nilai('bSn')};if(id)data.barang=data.barang.map(x=>x.id===id?obj:x);else data.barang.push(obj);tutupModal();simpan();pesan('Data barang disimpan.')})}
+function hapusBarang(id){if(!confirm('Hapus barang ini?'))return;data.barang=data.barang.filter(x=>x.id!==id);simpan()}
+function gambarBarang(){let q=nilai('cariBarang').toLowerCase();let arr=data.barang.filter(b=>(b.nama+' '+b.merk+' '+b.tipe+' '+b.sn).toLowerCase().includes(q));document.getElementById('tabelBarang').innerHTML=arr.length?arr.map(b=>`<tr><td><b>${aman(b.nama)}</b></td><td>${aman(b.merk)}</td><td>${aman(b.tipe)}</td><td>${rupiah(b.beli)}</td><td>${rupiah(b.jual)}</td><td class="${b.stok<=0?'stok-habis':'stok-ada'}">${b.stok<=0?'HABIS':b.stok}</td><td>${aman(b.sn)}</td><td><div class="aksi"><button class="sekunder" onclick="formBarang('${b.id}')">Edit</button><button class="bahaya" onclick="hapusBarang('${b.id}')">Hapus</button></div></td></tr>`).join(''):'<tr><td colspan="8" class="kosong">Belum ada barang.</td></tr>'}
+document.getElementById('cariBarang').addEventListener('input',gambarBarang);
+function gambarKasir(){let q=nilai('cariKasir').toLowerCase();let arr=data.barang.filter(b=>b.stok>0&&(b.nama+' '+b.merk+' '+b.tipe).toLowerCase().includes(q));document.getElementById('pilihanKasir').innerHTML=arr.length?arr.map(b=>`<tr><td>${aman(b.nama)}<br><small>${aman(b.merk)} ${aman(b.tipe)}</small></td><td>${rupiah(b.jual)}</td><td>${b.stok}</td><td><button class="sekunder" onclick="tambahKeranjang('${b.id}')">Tambah</button></td></tr>`).join(''):'<tr><td colspan="4" class="kosong">Barang tidak ditemukan atau stok habis.</td></tr>'}
+document.getElementById('cariKasir').addEventListener('input',gambarKasir);
+function tambahKeranjang(id){let b=data.barang.find(x=>x.id===id);if(!b)return;let k=keranjang.find(x=>x.id===id);if(k){if(k.jumlah>=b.stok){pesan('Jumlah melebihi stok.');return}k.jumlah++}else keranjang.push({id,jumlah:1});gambarKeranjang()}
+function ubahJumlah(id,delta){let k=keranjang.find(x=>x.id===id),b=data.barang.find(x=>x.id===id);if(!k||!b)return;k.jumlah+=delta;if(k.jumlah<=0)keranjang=keranjang.filter(x=>x.id!==id);else if(k.jumlah>b.stok){k.jumlah=b.stok;pesan('Jumlah melebihi stok.')}gambarKeranjang()}
+function hapusDariKeranjang(id){keranjang=keranjang.filter(k=>k.id!==id);gambarKeranjang()}
+function gambarKeranjang(){let total=0;document.getElementById('isiKeranjang').innerHTML=keranjang.length?keranjang.map(k=>{let b=data.barang.find(x=>x.id===k.id);if(!b)return'';let sub=b.jual*k.jumlah;total+=sub;return `<tr><td>${aman(b.nama)}</td><td><button class="netral" onclick="ubahJumlah('${k.id}',-1)">−</button> ${k.jumlah} <button class="netral" onclick="ubahJumlah('${k.id}',1)">+</button></td><td>${rupiah(sub)}</td><td><button class="bahaya" onclick="hapusDariKeranjang('${k.id}')">×</button></td></tr>`}).join(''):'<tr><td colspan="4" class="kosong">Keranjang masih kosong.</td></tr>';document.getElementById('totalKasir').textContent=rupiah(total);hitungKembalian()}
+function hitungKembalian(){let total=keranjang.reduce((s,k)=>s+(data.barang.find(b=>b.id===k.id)?.jual||0)*k.jumlah,0);let bayar=+nilai('uangBayar')||0;document.getElementById('kembalian').textContent=rupiah(Math.max(0,bayar-total))}
+document.getElementById('uangBayar').addEventListener('input',hitungKembalian);
+function simpanPenjualan(){if(!keranjang.length){pesan('Keranjang masih kosong.');return}for(let k of keranjang){let b=data.barang.find(x=>x.id===k.id);if(!b||b.stok<k.jumlah){pesan('Stok barang tidak mencukupi.');return}}let total=keranjang.reduce((s,k)=>s+data.barang.find(b=>b.id===k.id).jual*k.jumlah,0),bayar=+nilai('uangBayar')||0;if(bayar<total){pesan('Uang dibayar belum mencukupi.');return}let transaksi={id:'AK-'+Date.now(),tanggal:tanggalLokal(),waktu:new Date().toLocaleTimeString('id-ID'),nama:nilai('namaPembeli')||'Umum',hp:nilai('hpPembeli'),items:keranjang.map(k=>{let b=data.barang.find(x=>x.id===k.id);return{nama:b.nama,jumlah:k.jumlah,harga:b.jual}}),total,bayar,kembali:bayar-total};keranjang.forEach(k=>{let b=data.barang.find(x=>x.id===k.id);b.stok-=k.jumlah});data.penjualan.unshift(transaksi);if(transaksi.hp)upsertCustomer(transaksi.nama,transaksi.hp);let struk=`<div style="max-width:320px;margin:auto;font-family:monospace"><center><h2>ANUGRAH KOM</h2><div>TOKO LAPTOP, SERVIS & AKSESORIS</div><div>--------------------------------</div></center><div>No: ${transaksi.id}</div><div>Tanggal: ${transaksi.tanggal} ${transaksi.waktu}</div><div>Customer: ${aman(transaksi.nama)}</div><div>--------------------------------</div>${transaksi.items.map(i=>`<div>${aman(i.nama)}<br>${i.jumlah} x ${rupiah(i.harga)} = ${rupiah(i.jumlah*i.harga)}</div>`).join('')}<div>--------------------------------</div><b>Total: ${rupiah(total)}</b><div>Bayar: ${rupiah(bayar)}</div><div>Kembali: ${rupiah(bayar-total)}</div><center><p>Terima kasih telah berbelanja!</p></center></div>`;document.getElementById('area-struk').innerHTML=struk;document.getElementById('area-struk').style.display='block';keranjang=[];document.getElementById('uangBayar').value='';document.getElementById('namaPembeli').value='';document.getElementById('hpPembeli').value='';simpan();gambarKeranjang();window.print();document.getElementById('area-struk').style.display='none';pesan('Penjualan berhasil disimpan.')}
+function upsertCustomer(nama,hp){let c=data.customer.find(x=>x.hp===hp);if(c){c.nama=nama||c.nama;c.terakhir=tanggalLokal()}else data.customer.push({id:Date.now().toString(),nama:nama||'Customer',hp,terakhir:tanggalLokal()})}
+function formServis(id=null){let s=id?data.servis.find(x=>x.id===id):{};modal(id?'Ubah Data Servis':'Catat Servis Masuk',`<div class="form-grid">
+<div class="field"><label>Nama Customer *</label><input class="input" id="sNama" value="${aman(s.nama||'')}"></div><div class="field"><label>Nomor HP *</label><input class="input" id="sHp" value="${aman(s.hp||'')}" inputmode="tel"></div>
+<div class="field"><label>Merk Laptop</label><input class="input" id="sMerk" value="${aman(s.merk||'')}"></div><div class="field"><label>Biaya Servis</label><input class="input" type="number" min="0" id="sBiaya" value="${s.biaya??0}"></div>
+<div class="field full"><label>Kerusakan / Keluhan</label><textarea class="input" id="sRusak" rows="3">${aman(s.rusak||'')}</textarea></div>
+<div class="field full"><label>Status</label><select class="input" id="sStatus">${['Antri','Dikerjakan','Selesai','Sudah Diambil'].map(v=>`<option ${s.status===v?'selected':''}>${v}</option>`).join('')}</select></div></div>`,()=>{let nama=nilai('sNama'),hp=nilai('sHp');if(!nama||!hp){pesan('Nama dan nomor HP wajib diisi.');return}let obj={id:s.id||Date.now().toString(),tanggal:s.tanggal||tanggalLokal(),nama,hp,merk:nilai('sMerk'),biaya:+nilai('sBiaya')||0,rusak:nilai('sRusak'),status:nilai('sStatus')};if(id)data.servis=data.servis.map(x=>x.id===id?obj:x);else data.servis.unshift(obj);upsertCustomer(nama,hp);tutupModal();simpan();pesan('Data servis disimpan.')})}
+function hapusServis(id){if(!confirm('Hapus data servis ini?'))return;data.servis=data.servis.filter(x=>x.id!==id);simpan()}
+function gambarServis(){let q=nilai('cariServis').toLowerCase(),arr=data.servis.filter(s=>(s.nama+' '+s.hp).toLowerCase().includes(q));document.getElementById('tabelServis').innerHTML=arr.length?arr.map(s=>`<tr><td>${s.tanggal}</td><td><b>${aman(s.nama)}</b></td><td>${aman(s.hp)}</td><td>${aman(s.merk)}</td><td>${aman(s.rusak)}</td><td>${rupiah(s.biaya)}</td><td>${tagStatus(s.status)}</td><td><div class="aksi"><button class="sekunder" onclick="formServis('${s.id}')">Edit</button><button class="bahaya" onclick="hapusServis('${s.id}')">Hapus</button></div></td></tr>`).join(''):'<tr><td colspan="8" class="kosong">Belum ada data servis.</td></tr>'}
+function tagStatus(s){let cl=s==='Selesai'||s==='Sudah Diambil'?'tag-hijau':s==='Dikerjakan'?'tag-kuning':'tag-merah';return `<span class="tag ${cl}">${aman(s)}</span>`}
+document.getElementById('cariServis').addEventListener('input',gambarServis);
+function buatLaporan(){let jenis=nilai('jenisLaporan'),pilih=jenis==='harian'?nilai('tanggalLaporan'):nilai('bulanLaporan');let arr=data.penjualan.filter(t=>jenis==='harian'?t.tanggal===pilih:t.tanggal.slice(0,7)===pilih);document.getElementById('lapJumlah').textContent=arr.length;document.getElementById('lapOmzet').textContent=rupiah(arr.reduce((s,t)=>s+t.total,0));document.getElementById('tabelLaporan').innerHTML=arr.length?arr.map(t=>`<tr><td>${t.tanggal}</td><td>${aman(t.id)}</td><td>${aman(t.nama)}</td><td>${t.items.map(i=>aman(i.nama)+' ('+i.jumlah+')').join(', ')}</td><td><b>${rupiah(t.total)}</b></td></tr>`).join(''):'<tr><td colspan="5" class="kosong">Tidak ada transaksi pada periode ini.</td></tr>'}
+document.getElementById('jenisLaporan').onchange=()=>{let h=nilai('jenisLaporan')==='harian';document.getElementById('tanggalLaporan').style.display=h?'':'none';document.getElementById('bulanLaporan').style.display=h?'none':'';buatLaporan()};
+function gambarCustomer(){let q=nilai('cariCustomer').toLowerCase(),arr=data.customer.filter(c=>(c.nama+' '+c.hp).toLowerCase().includes(q));document.getElementById('tabelCustomer').innerHTML=arr.length?arr.map(c=>`<tr><td>${aman(c.nama)}</td><td>${aman(c.hp)}</td><td>${aman(c.terakhir||'-')}</td><td><button class="bahaya" onclick="hapusCustomer('${c.id}')">Hapus</button></td></tr>`).join(''):'<tr><td colspan="4" class="kosong">Belum ada data customer.</td></tr>'}
+function hapusCustomer(id){if(!confirm('Hapus customer ini?'))return;data.customer=data.customer.filter(c=>c.id!==id);simpan()}
+document.getElementById('cariCustomer').addEventListener('input',gambarCustomer);
+function perbarui(){let omzet=data.penjualan.filter(t=>t.tanggal===tanggalLokal()).reduce((s,t)=>s+t.total,0);document.getElementById('dashOmzet').textContent=rupiah(omzet);document.getElementById('dashStok').textContent=data.barang.reduce((s,b)=>s+(+b.stok||0),0);document.getElementById('dashProses').textContent=data.servis.filter(s=>s.status==='Antri'||s.status==='Dikerjakan').length;document.getElementById('dashSelesai').textContent=data.servis.filter(s=>s.status==='Selesai').length;document.getElementById('dashJenis').textContent=data.barang.length;document.getElementById('dashJumlahServis').textContent=data.servis.length;document.getElementById('dashCustomer').textContent=data.customer.length;document.getElementById('dashTransaksi').innerHTML=data.penjualan.slice(0,6).map(t=>`<tr><td>${t.tanggal}</td><td>${aman(t.id)}</td><td>${t.items.reduce((s,i)=>s+i.jumlah,0)}</td><td><b>${rupiah(t.total)}</b></td></tr>`).join('')||'<tr><td colspan="4" class="kosong">Belum ada transaksi.</td></tr>';gambarBarang();gambarKasir();gambarKeranjang();gambarServis();gambarCustomer()}
+document.getElementById('cadangkan').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='cadangan-anugrah-kom-'+tanggalLokal()+'.json';a.click();URL.revokeObjectURL(url);pesan('Cadangan data diunduh.')};
+document.getElementById('pulihkan').onclick=()=>document.getElementById('filePulih').click();
+document.getElementById('filePulih').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!d.barang||!d.penjualan||!d.servis||!d.customer)throw Error();if(confirm('Pulihkan data dari berkas? Data saat ini akan diganti.')){data=d;simpan();pesan('Data berhasil dipulihkan.')}}catch(err){pesan('Berkas cadangan tidak valid.')}};r.readAsText(f);e.target.value=''};
+document.getElementById('tanggalLaporan').value=tanggalLokal();document.getElementById('bulanLaporan').value=tanggalLokal().slice(0,7);document.getElementById('tanggalHariIni').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+muat();perbarui();buatLaporan();
+</script>
+</body>
+</html>
